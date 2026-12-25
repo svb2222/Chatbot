@@ -31,6 +31,7 @@ A question-answering chatbot that helps students and parents find information on
 4. Generate a response using SmolLM2-360M-Instruct.
 5. Display the generated answer through the command-line interface.
 ## Project Structure
+```text
 Chatbot/
 ├── chatbot.py          # Query retrieval and response generation
 ├── DataProcessing.py   # Document ingestion and embedding pipeline
@@ -38,6 +39,7 @@ Chatbot/
 ├── db/                 # Persistent ChromaDB vector database
 ├── requirements.txt    # Python dependencies
 └── README.md           # Project documentation
+```
 ## Installation and Usage
 Clone the repository and navigate to the project directory.
 Create a virtual environment:
