@@ -1,4 +1,3 @@
-#from langchain_community.chains import RetrievalQA
 from transformers import pipeline
 from transformers import PreTrainedModel
 from transformers import PreTrainedTokenizer
@@ -9,11 +8,8 @@ from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.prompts import PromptTemplate
 from langchain_core.documents import Document
 from langchain_classic.chains.combine_documents import create_stuff_documents_chain
-#rom sentence_transformers import SentenceTransformer
-#too much chunk overlap, duplciates in dattaprocessing.py
 embeddings_model=HuggingFaceEmbeddings(model_name="all-MiniLM-L6-v2")
 
-#is it okay that we are recreating the vector_store?
 vector_store= Chroma(
     collection_name='Nashua_School_District_Database',
     embedding_function=embeddings_model,
@@ -21,20 +17,18 @@ vector_store= Chroma(
 )
 retriever = vector_store.as_retriever()
 
-#preTrainedModel = SentenceTransformer("all-MiniLM-L6-v2")
-#preTrainedTokenizer =
 
 llm_pipeline=pipeline(
     "text-generation",
-    model="HuggingFaceTB/SmolLM2-360M-Instruct", #distilgpt2
-    tokenizer="HuggingFaceTB/SmolLM2-360M-Instruct", #PreTrainedTokenizer
-    max_new_tokens=120, #limits the lngth fo the egenrated output
-    temperature=0.2, #scales probability distributionf or next word (makes it flatetr)
-    top_p=0.9, #determiens porabbiltiy cutiff for token selection: we consider a braoder set of potnential enxt words?
-    do_sample=True, #required for top_p. do_sample being True  itnroduces elemnt of rnadomeness vs greedy decoding where it takes hte token with the higehst [robability.]
-    repetition_penalty=1.15, #doesn't storngly discourage token reuse
+    model="HuggingFaceTB/SmolLM2-360M-Instruct", 
+    tokenizer="HuggingFaceTB/SmolLM2-360M-Instruct", 
+    max_new_tokens=120, 
+    temperature=0.2, 
+    top_p=0.9,
+    do_sample=True, 
+    repetition_penalty=1.15,
     return_full_text=True,
-    pad_token_id=0 #in batch processing, fills the shorter sequences in a bacth so all sequences have the same length
+    pad_token_id=0 
 )
 llm=HuggingFacePipeline(pipeline=llm_pipeline)
 
@@ -46,7 +40,6 @@ langchain_prompt = PromptTemplate.from_template(
     Question: {input}
     Answer: """
 )
-#add parameters to pipeline in preprocessing script?
 
 query=input("What's your question?")
 
